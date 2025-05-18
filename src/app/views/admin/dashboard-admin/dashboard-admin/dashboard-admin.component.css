@@ -1,0 +1,123 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Inter', sans-serif;
+}
+
+body {
+  background-color: #f4f6f8;
+  color: #333;
+}
+
+header {
+  background-color: #0f172a;
+  color: white;
+  padding: 25px;
+  text-align: center;
+  font-size: 28px;
+  font-weight: 700;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.dashboard-banner {
+  background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), 
+              url('https://mdbcdn.b-cdn.net/img/Photos/Others/images/76.jpg') no-repeat center/cover;
+  padding: 60px 30px;
+  color: white;
+  border-radius: 12px;
+  text-shadow: 1px 1px 2px black;
+  margin: 20px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+}
+.dashboard-banner h1 {
+  font-size: 42px;
+  margin-bottom: 8px;
+}
+.dashboard-banner p {
+  font-size: 16px;
+  color: #f0f0f0;
+}
+.dashboard-banner span {
+  font-weight: bold;
+}
+
+.dashboard-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin: 20px 30px;
+}
+
+.btn-blue {
+  background-color: #3b82f6;
+  color: white;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: background 0.3s;
+}
+
+.btn-outline {
+  background-color: transparent;
+  color: #3b82f6;
+  border: 2px solid #3b82f6;
+  padding: 12px 24px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: background 0.3s, color 0.3s;
+}
+
+.btn-blue:hover {
+  background-color: #2563eb;
+}
+.btn-outline:hover {
+  background-color: #3b82f6;
+  color: white;
+}
+
+.dashboard {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 24px;
+  padding: 30px;
+}
+
+.card {
+  background-color: white;
+  padding: 30px;
+  border-radius: 16px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  border-left: 5px solid #3b82f6;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.1);
+}
+
+.card h3 {
+  margin-bottom: 14px;
+  color: #1e293b;
+  font-size: 22px;
+  font-weight: 600;
+}
+
+.card p {
+  font-size: 26px;
+  font-weight: bold;
+  color: #3b82f6;
+}
+
+footer {
+  margin-top: 40px;
+  text-align: center;
+  padding: 20px;
+  background-color: #1e293b;
+  color: white;
+  font-size: 14px;
+}

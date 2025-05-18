@@ -1,0 +1,231 @@
+<script src="https://code.jquery.com/jquery-3.2.1.slim.min.js"
+    integrity="sha384-KJ3o2DKtIkvYIK3UENzmM7KCkRr/rE9/Qpg6aAZGJwFDMVNA/GpGFF93hXpG5KkN"
+    crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/popper.js@1.12.9/dist/umd/popper.min.js"
+    integrity="sha384-ApNbgh9B+Y1QKtv3Rn7W3mgPxhU9K/ScQsAP7hUibX39j7fakFPskvXusvfa0b4Q"
+    crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@4.0.0/dist/js/bootstrap.min.js"
+    integrity="sha384-JZR6Spejh4U02d8jOt6vLEHfe/JQGiRRSQQxSfFWpi1MquVdAyjUar5+76PVCmYl"
+    crossorigin="anonymous"></script>
+<!-- Start header -->
+<header id="header" class="tp-site-header header-style-2">
+    <nav class="navigation navbar navbar-default">
+        <div class="container">
+            <div class="navbar-header">
+                <button type="button" class="open-btn">
+                    <span class="sr-only">Toggle navigation</span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                </button>
+                <a class="navbar-brand" href="index.html"><img src="assets/images/logo/logo.png"
+                        alt="logo">School-<span>Out</span>-Box</a>
+            </div>
+            <div id="navbar" class="navbar-collapse collapse navigation-holder">
+                <button class="close-navbar"><i class="ti-close"></i></button>
+                <ul class="nav navbar-nav">
+                    <li class="menu-item-has-children">
+                        <a class="active" routerLink="/">Home</a>
+                    </li>
+                    <li><a routerLink="/aboutus">About</a></li>
+                    <li class="menu-item-has-children">
+                        <a routerLink="/blog">Blog</a>
+                    </li>
+                    <li class="menu-item-has-children">
+                        <a routerLink="/">Post</a>
+                        <ul class="sub-menu">
+                            <li><a routerLink="/post-user">View Posts</a></li>
+                            <li><a routerLink="/create-post">Create Post</a></li>
+                        </ul>
+                    </li>
+                    <li class="menu-item-has-children">
+                        <a routerLink="/">Requests</a>
+                        <ul class="sub-menu">
+                            <li><a routerLink="/requestoffer-user">Request Offer</a></li>
+                            <li><a routerLink="/requestsupply-user">Resquest Supply</a></li>
+                        </ul>
+                    </li>
+                    <li><a routerLink="/contact">Contact</a></li>
+                </ul>
+            </div><!-- end of nav-collapse -->
+            <div class="cart-search-contact">
+                <!-- Sign In button (affiché si l'utilisateur n'est PAS connecté) -->
+                <a class="theme-btn-s2" routerLink="/login" *ngIf="!authuser.getUserRole()">Sign In</a>
+
+                <!-- Menu utilisateur (affiché si l'utilisateur EST connecté) -->
+                <div class="dropdown" *ngIf="authuser.isItLoggedIn() && authuser.getUserRole()"
+                    [class.show]="isMenuOpen">
+                    <a class="d-flex align-items-center text-decoration-none cursor-pointer" (click)="toggleMenu()"
+                        id="userDropdown" role="button" aria-haspopup="true" [attr.aria-expanded]="isMenuOpen">
+                        <div class="d-flex align-items-center gap-2">
+                            <img [src]="getImagePath(profileImage)" alt="Profile" class="profile-img" width="32"
+                                height="32">
+                            <span class="fw-semibold">{{ userName }}</span>
+                        </div>
+
+                    </a>
+
+                    <!-- Dropdown menu -->
+                    <ul class="dropdown-menu user-dropdown-menu" [class.show]="isMenuOpen"
+                        aria-labelledby="userDropdown">
+                        <li>
+                            <!-- Button trigger modal -->
+                            <button type="button" class="dropdown-item" data-toggle="modal" data-target="#ViewA">
+                                My Account
+                            </button>
+
+                        </li>
+                        <br>
+                        <li>
+                            <button type="button" class="dropdown-item" data-toggle="modal"
+                                data-target="#exampleModalCenter">
+                                Update Account
+                            </button>
+                        </li>
+                        <li>
+                            <hr class="dropdown-divider">
+                        </li>
+                        <li><a class="dropdown-item" (click)="logout()" style="cursor: pointer;">Logout</a></li>
+
+                    </ul>
+                </div>
+
+
+            </div>
+        </div><!-- end of container -->
+    </nav>
+</header>
+<!-- end of header -->
+
+<router-outlet></router-outlet>
+
+<!-- start tp-site-footer -->
+<footer class="tp-site-footer">
+    <div class="tp-upper-footer">
+        <div class="container">
+            <div class="row">
+                <div class="col col-lg-3 col-md-3 col-sm-6">
+                    <div class="widget about-widget">
+                        <div class="footer-logo widget-title">
+                            <a href="index.html"><img src="assets/images/logo/logo.png" alt="logo">School-Out-Box</a>
+                        </div>
+                        <p>School-Out-Box is a platform that connects students to share school supplies and support each
+                            other.</p>
+                        <ul>
+                            <li><a href="#"><i class="ti-facebook"></i></a></li>
+                            <li><a href="#"><i class="ti-twitter-alt"></i></a></li>
+                            <li><a href="#"><i class="ti-instagram"></i></a></li>
+                            <li><a href="#"><i class="ti-google"></i></a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col col-lg-2 col-md-3 col-sm-6">
+                    <div class="widget link-widget">
+                        <div class="widget-title">
+                            <h3>Useful Links</h3>
+                        </div>
+                        <ul>
+                            <li><a routerLink="/aboutus">About Us</a></li>
+                            <li><a routerLink="/blog">Our Requests</a></li>
+                            <li><a routerLink="/contact">Contact Us</a></li>
+                            <li><a routerLink="/post-user">Our Posts</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col col-lg-3 col-lg-offset-1 col-md-3 col-sm-6">
+                    <div class="widget market-widget tp-service-link-widget">
+                        <div class="widget-title">
+                            <h3>Contact </h3>
+                        </div>
+                        <div class="contact-ft">
+                            <ul>
+                                <li><i class="fi flaticon-pin"></i>Rue de Paris, Tunis, Tunisie</li>
+                                <li><i class="fi flaticon-call"></i>+216 92 414 128</li>
+                                <li><i class="fi flaticon-envelope"></i>SchoolOutBoxgmail.com</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div> <!-- end container -->
+    </div>
+    <div class="tp-lower-footer">
+        <div class="container">
+            <div class="row">
+                <div class="col col-xs-12">
+                    <p class="copyright">&copy; 2025 School-Out-Box. All rights reserved</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</footer>
+<!-- end tp-site-footer -->
+
+
+<!-- Modal -->
+<div class="modal fade" id="ViewA" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle">
+    <div class="modal-dialog modal-dialog-centered" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="exampleModalLongTitle">Modal title</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+
+            <div class="modal-body">
+                <div class="container bootdey flex-grow-1 container-p-y">
+                    <div class="media align-items-center py-3 mb-3">
+                        <img src="https://bootdey.com/img/Content/avatar/avatar1.png" alt=""
+                            class="d-block ui-w-100 rounded-circle">
+                    </div>
+
+                    <div class="card mb-4" *ngIf="user">
+                        <div class="card-body">
+                            <h6 class="mt-4 mb-3">Personal info</h6>
+
+                            <table class="table user-view-table m-0">
+                                <tbody>
+                                    <tr>
+                                        <td>Registered:</td>
+                                        <td>{{ user.createdAt | date:'yyyy-MM-dd' }}</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Verified:</td>
+                                        <td><span class="fa fa-check text-primary"></span>&nbsp; Yes</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Role:</td>
+                                        <td>{{ user.role || 'User' }}</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Status:</td>
+                                        <td><span class="badge badge-outline-success">Active</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>Username:</td>
+                                        <td>{{ user.username }}</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Name:</td>
+                                        <td>{{ user.name }}</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Email:</td>
+                                        <td>{{ user.email }}</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                <button type="button" class="btn btn-primary">Save changes</button>
+            </div>
+        </div>
+    </div>
+</div>

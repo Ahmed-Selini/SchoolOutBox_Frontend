@@ -1,0 +1,172 @@
+/* General body styles */
+body {
+  margin: 0;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, #f0f4ff, #e8efff);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  padding: 20px;
+}
+
+/* Main form container */
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  width: 100%;
+  max-width: 600px;
+  background-color: #fff;
+  padding: 30px;
+  border-radius: 20px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+  margin: 0 auto;
+  overflow: visible;
+  position: relative;
+}
+
+/* Title style */
+.title {
+  font-size: 30px;
+  color: royalblue;
+  font-weight: 700;
+  position: relative;
+  display: flex;
+  align-items: center;
+  padding-left: 30px;
+  margin-bottom: 10px;
+  min-height: 40px;
+  z-index: 2;
+}
+
+.title::before,
+.title::after {
+  position: absolute;
+  content: "";
+  border-radius: 50%;
+  left: 0;
+  background-color: royalblue;
+}
+
+.title::before {
+  width: 18px;
+  height: 18px;
+}
+
+.title::after {
+  width: 18px;
+  height: 18px;
+  animation: pulse 1s linear infinite;
+}
+
+.message,
+.signin {
+  color: #666;
+  font-size: 14px;
+  margin-bottom: 10px;
+}
+
+.signin {
+  text-align: center;
+}
+
+.signin a {
+  color: royalblue;
+  text-decoration: none;
+}
+
+.signin a:hover {
+  text-decoration: underline;
+}
+
+/* Flex container for first name and last name */
+.flex {
+  display: flex;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.flex > label {
+  flex: 1 1 45%;
+}
+
+/* Input field styles */
+.form label {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+.form label .input {
+  width: 100%;
+  padding: 14px;
+  font-size: 15px;
+  border: 1px solid rgba(105, 105, 105, 0.4);
+  border-radius: 10px;
+  outline: none;
+}
+
+/* Floating label */
+.form label span {
+  position: absolute;
+  left: 15px;
+  top: 14px;
+  color: #888;
+  font-size: 0.9em;
+  pointer-events: none;
+  transition: all 0.2s ease-in-out;
+}
+
+/* ✅ Fixé floating label bel focus */
+.form label .input:focus + span {
+  top: -8px;
+  left: 12px;
+  background-color: #fff;
+  padding: 0 5px;
+  font-size: 0.75em;
+  color: royalblue;
+  font-weight: bold;
+}
+
+/* File input special style */
+input[type="file"] {
+  padding: 10px 0;
+}
+
+/* Submit button */
+.submit {
+  background-color: royalblue;
+  border: none;
+  color: white;
+  padding: 15px;
+  font-size: 16px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.submit:hover {
+  background-color: rgb(56, 90, 194);
+}
+
+/* Animation for the pulse effect */
+@keyframes pulse {
+  from {
+    transform: scale(0.9);
+    opacity: 1;
+  }
+  to {
+    transform: scale(1.6);
+    opacity: 0;
+  }
+}
+
+/* ✅ Validation styling based on Angular ngClass */
+.input.invalid {
+  border: 2px solid red !important;
+}
+
+.input.valid {
+  border: 2px solid green !important;
+}

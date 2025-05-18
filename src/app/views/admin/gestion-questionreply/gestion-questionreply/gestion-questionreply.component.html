@@ -1,0 +1,170 @@
+<main>
+
+    <body>
+        <link href="https://maxcdn.bootstrapcdn.com/font-awesome/4.3.0/css/font-awesome.min.css" rel="stylesheet">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-12">
+                    <div class="main-box clearfix">
+                        <div class="table-responsive">
+                            <div class="form-group">
+                                <div style="display: flex; justify-content: flex-end;">
+                                    <button type="button" class="btn" data-toggle="modal"
+                                        data-target="#addQuestionModal">
+                                        Add Question
+                                    </button>
+                                </div>
+                            </div>
+                            <table class="table user-list">
+                                <thead>
+                                    <tr>
+                                        <th><span>Created By</span></th>
+                                        <th class="text-center"><span>Question</span></th>
+                                        <th class="text-center"><span>Created At</span></th>
+                                        <th class="text-center"><span>Updated At</span></th>
+                                        <th>&nbsp;</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr *ngFor="let item of questions">
+                                        <td style="text-align: center; vertical-align: middle;">
+                                            <div class="user-profile-box">
+                                                <div *ngIf="item?.profileImage">
+                                                    <img class="img-account-profile"
+                                                        [src]="getImagePath(item.profileImage)"
+                                                        alt="{{ item.userName }}">
+                                                </div>
+                                                <div class="user-info">
+                                                    <p class="user-name">{{item.userName}}</p>
+                                                </div>
+                                            </div>
+                                        </td>
+
+
+                                        <td class="text-center">
+                                            {{item.msgQ}}
+                                        </td>
+                                        <td class="text-center">
+                                            {{ item.createdAt | date:'yyyy-MM-dd'}}
+                                        </td>
+                                        <td class="text-center">
+                                            {{item.updatedAt | date:'yyyy-MM-dd' }}
+
+                                        </td>
+                                        <td style="width: 20%;">
+                                            <!-- View Comments Button -->
+                                            <button class="viewCommentsButton"
+                                                title="Voir les commentaires de l'utilisateur">
+                                                <i class="fa fa-eye"></i>
+                                            </button>
+
+
+                                            <!-- Bouton Update -->
+                                            <button class="updateButton" data-toggle="modal"
+                                                data-target="#updateQuestionModal"
+                                                (click)="openUpdateForm(item.questionId)">
+                                                <i class="fa fa-pencil"></i>
+                                            </button>
+
+                                            <!-- Delete Question -->
+                                            <button class="deleteButton"
+                                                (click)="confirmDeleteQuestion(item.questionId)">
+                                                <i class="fa fa-trash-o"></i>
+                                            </button>
+                                        </td>
+
+
+                                    </tr>
+
+                                </tbody>
+                            </table>
+                        </div>
+                        <!-- <ul class="pagination pull-right">
+							<li><a href="#"><i class="fa fa-chevron-left"></i></a></li>
+							<li><a href="#">1</a></li>
+							<li><a href="#">2</a></li>
+							<li><a href="#">3</a></li>
+							<li><a href="#">4</a></li>
+							<li><a href="#">5</a></li>
+							<li><a href="#"><i class="fa fa-chevron-right"></i></a></li>
+						</ul> -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+    </body>
+
+
+    <!-- Add Post Modal -->
+    <div class="modal fade" id="addQuestionModal" tabindex="-1" role="dialog" aria-labelledby="addQuestionModalTitle"
+        aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered" role="document">
+            <div class="modal-content">
+
+                <div class="modal-header">
+                    <h5 class="modal-title" id="addQuestionModalTitle">Add New Question</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span>&times;</span>
+                    </button>
+                </div>
+
+                <form (ngSubmit)="createQuestion()" #questionForm="ngForm">
+                    <div class="modal-body">
+                        <div class="form-group">
+                            <label>Message</label>
+                            <textarea name="msgQ" class="form-control" required
+                                [(ngModel)]="newQuestion.msgQ"></textarea>
+                        </div>
+                    </div>
+
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-dismiss="modal"
+                            #closeModalBtn>Close</button>
+                        <button type="submit" class="btn btn-primary">Add Question</button>
+                    </div>
+                </form>
+
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Update Post Modal -->
+    <!-- Update Question Modal -->
+    <div class="modal fade" id="updateQuestionModal" tabindex="-1" role="dialog"
+        aria-labelledby="updateQuestionModalTitle" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered" role="document">
+            <div class="modal-content">
+
+                <div class="modal-header">
+                    <h5 class="modal-title" id="updateQuestionModalTitle">Update Question</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span>&times;</span>
+                    </button>
+                </div>
+
+                <form (ngSubmit)="updateQuestion()" #updateForm="ngForm">
+                    <div class="modal-body">
+                        <div class="form-group">
+                            <label>Message</label>
+                            <textarea name="msgQ" class="form-control" required
+                                [(ngModel)]="selectedQuestion.msgQ"></textarea>
+                        </div>
+                    </div>
+
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-dismiss="modal"
+                            #closeUpdateModalBtn>Close</button>
+                        <button type="submit" class="btn btn-primary">Update Question</button>
+                    </div>
+                </form>
+
+            </div>
+        </div>
+    </div>
+
+
+
+</main>

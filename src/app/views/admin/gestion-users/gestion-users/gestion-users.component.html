@@ -1,0 +1,129 @@
+<main>
+
+	<body>
+		<link href="https://maxcdn.bootstrapcdn.com/font-awesome/4.3.0/css/font-awesome.min.css" rel="stylesheet">
+		<div class="container">
+			<div class="row">
+				<div class="col-lg-12">
+					<div class="main-box clearfix">
+						<div class="table-responsive">
+							<div class="form-group">
+								<div style="display: flex; justify-content: flex-end;">
+									<a routerLink="/admin/gestionusers/adduser" class="btn" type="button">Add User</a>
+								</div>
+								<label>Search by Name:</label>
+								<div><input class="form-control w-100" type="text" placeholder="Name" value=""
+										[(ngModel)]="search"></div>
+							</div>
+							<table class="table user-list">
+								<thead>
+									<tr>
+										<th><span>User</span></th>
+										<th><span>UserName</span></th>
+										<th><span>Created</span></th>
+										<th class="text-center"><span>Status</span></th>
+										<th><span>Email</span></th>
+										<th>&nbsp;</th>
+									</tr>
+								</thead>
+								<tbody>
+									<tr *ngFor="let item of dataArray | admingestionusersFilter:search">
+										<td style="text-align: center; vertical-align: middle;">
+											<div class="user-profile-box">
+												<div *ngIf="item?.profileImage">
+													<img class="img-account-profile"
+														[src]="getImagePath(item.profileImage)"
+														alt="{{ item.userName }}">
+												</div>
+												<div class="user-info">
+													<p class="user-name">{{item.firstName}} {{item.lastName}}</p>
+													<span class="user-subhead"
+														*ngFor="let role of item.roles">{{role.roleName}}</span>
+												</div>
+											</div>
+										</td>
+
+
+										<td>
+											{{item.userName}}
+										</td>
+										<td>
+											{{ item.createdAt | date:'yyyy-MM-dd' }}
+										</td>
+										<td class="text-center">
+											<!-- Badge for isVerified -->
+											<ng-container *ngIf="+item.isVerified === 1; else checkPending">
+												<span class="label label-success">Verified</span>
+											</ng-container>
+
+											<ng-template #checkPending>
+												<ng-container *ngIf="+item.isVerified === 0; else unknownStatus">
+													<span class="label label-danger">Not Verified</span>
+												</ng-container>
+											</ng-template>
+
+											<ng-template #unknownStatus>
+												<span class="label label-warning">Pending</span>
+											</ng-template>
+
+											<!-- Spacer between badges -->
+											&nbsp;&nbsp;
+
+											<!-- Badge for isActive -->
+											<ng-container *ngIf="+item.isActive === 1; else banned">
+												<span class="label label-info">Active</span>
+											</ng-container>
+
+											<ng-template #banned>
+												<span class="label label-default">Banned</span>
+											</ng-template>
+
+										</td>
+										<td>
+											{{item.email}}
+										</td>
+										<td style="width: 20%;">
+											<!-- Bloquer / Débloquer Utilisateur -->
+											<button class="bannedButton"
+												(click)="toggleBlockUser(item.userId,item.isActive)"
+												[title]="item.isActive ? 'Bloquer l\'utilisateur' : 'Débloquer l\'utilisateur'">
+												<i class="fa" [ngClass]="item.isActive ? 'fa-ban' : 'fa-unlock'"></i>
+											</button>
+
+											<!-- Bouton Update -->
+											<button class="updateButton" (click)="goToUpdate(item.userId)">
+												<i class="fa fa-pencil"></i>
+											</button>
+
+
+
+											<!-- Delete User -->
+											<button class="deleteButton" (click)="deleteUser(item.userId)">
+												<i class="fa fa-trash-o"></i>
+											</button>
+										</td>
+
+
+									</tr>
+
+								</tbody>
+							</table>
+						</div>
+						<!-- <ul class="pagination pull-right">
+							<li><a href="#"><i class="fa fa-chevron-left"></i></a></li>
+							<li><a href="#">1</a></li>
+							<li><a href="#">2</a></li>
+							<li><a href="#">3</a></li>
+							<li><a href="#">4</a></li>
+							<li><a href="#">5</a></li>
+							<li><a href="#"><i class="fa fa-chevron-right"></i></a></li>
+						</ul> -->
+					</div>
+				</div>
+			</div>
+		</div>
+
+
+	</body>
+
+</main>

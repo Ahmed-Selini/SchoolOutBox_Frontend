@@ -1,0 +1,52 @@
+<form class="form" #f="ngForm" (ngSubmit)="add(f)">
+  <p class="title">Register</p>
+  <p class="message">Signup now and get full access to our app.</p>
+
+  <div class="flex">
+    <label>
+      <input type="text" class="input" name="firstName" [(ngModel)]="user.firstName" #firstName="ngModel" required
+        [ngClass]="{'invalid': f.submitted && firstName.invalid, 'valid': f.submitted && firstName.valid}">
+      <span>Firstname</span>
+    </label>
+
+    <label>
+      <input type="text" class="input" name="lastName" [(ngModel)]="user.lastName" #lastName="ngModel" required
+        [ngClass]="{'invalid': f.submitted && lastName.invalid, 'valid': f.submitted && lastName.valid}">
+      <span>Lastname</span>
+    </label>
+  </div>
+
+  <label>
+    <input type="text" class="input" name="cin" [(ngModel)]="user.cin" #cin="ngModel" required
+      [ngClass]="{'invalid': f.submitted && cin.invalid, 'valid': f.submitted && cin.valid}">
+    <span>CIN</span>
+  </label>
+
+  <label>
+    <input type="text" class="input" name="phoneNum" [(ngModel)]="user.phoneNum" #phoneNum="ngModel" required
+      [ngClass]="{'invalid': f.submitted && phoneNum.invalid, 'valid': f.submitted && phoneNum.valid}">
+    <span>Phone Number</span>
+  </label>
+
+  <label>
+    <input type="text" class="input" name="userName" [(ngModel)]="user.userName" #userName="ngModel" required
+      [ngClass]="{'invalid': f.submitted && userName.invalid, 'valid': f.submitted && userName.valid}">
+    <span>Username</span>
+  </label>
+
+  <label>
+    <input type="email" class="input" name="email" [(ngModel)]="user.email" #email="ngModel" required
+      [ngClass]="{'invalid': f.submitted && email.invalid, 'valid': f.submitted && email.valid}">
+    <span>Email</span>
+  </label>
+
+  <label>
+    <input type="password" class="input" name="password" [(ngModel)]="user.password" #password="ngModel" required
+      minlength="6"
+      [ngClass]="{'invalid': f.submitted && password.invalid, 'valid': f.submitted && password.valid}">
+    <span>Password</span>
+  </label>
+
+  <button type="submit" class="submit" [disabled]="loading">Submit</button>
+  <p class="signin">Already have an account? <a routerLink="/login">Signin</a></p>
+</form>
