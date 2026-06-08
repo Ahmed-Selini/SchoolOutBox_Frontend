@@ -1,0 +1,84 @@
+<main>
+    <form *ngIf="user && user.userName" #f="ngForm" (ngSubmit)="updateUser()">
+        <div class="containerss">
+            <h1>Update My Account</h1>
+            <hr>
+
+            <!-- First Name -->
+            <label for="firstName"><b>First Name</b></label>
+            <input type="text" id="fname" required name="firstName" [(ngModel)]="user.firstName" minlength="2" />
+
+            <!-- Last Name -->
+            <label for="lastName"><b>Last Name</b></label>
+            <input type="text" id="lname" required name="lastName" [(ngModel)]="user.lastName" minlength="2" />
+
+            <!-- CIN -->
+            <label for="cin"><b>CIN</b></label>
+            <input type="text" id="cin" required name="cin" [(ngModel)]="user.cin" pattern="^[0-9]{8}$" />
+
+            <!-- Phone Number -->
+            <label for="phone"><b>Phone Number</b></label>
+            <input type="text" id="phone" required name="PhoneNum" [(ngModel)]="user.phoneNum"
+                pattern="^[0-9]{8,15}$" />
+
+            <!-- Username -->
+            <label for="userName"><b>User Name</b></label>
+            <input type="text" id="userName" required name="userName" [(ngModel)]="user.userName" minlength="3" />
+
+            <!-- Email -->
+            <label for="email"><b>Email</b></label>
+            <input type="email" id="email" required name="email" [(ngModel)]="user.email" />
+
+            <!-- Password -->
+            <label for="psw"><b>Password</b></label>
+            <input type="password" id="psw" required name="password" [(ngModel)]="user.password" minlength="8" />
+
+
+            <button type="button" class="registerbtn" data-toggle="modal" data-target="#exampleModalCenter">Update
+                profile image</button>
+            <button type="submit" class="registerbtn">Update
+                User</button>
+        </div>
+        <br><br>
+    </form>
+</main>
+
+
+<!-- Modal -->
+<div class="modal fade custom-modal" id="exampleModalCenter" tabindex="-1" role="dialog"
+    aria-labelledby="exampleModalCenterTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered custom-dialog" role="document">
+        <div class="modal-content custom-modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="exampleModalLongTitle">Modal title</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="containers">
+                    <div class="folder">
+                        <div class="top"></div>
+                        <div class="bottom"></div>
+                    </div>
+
+                    <label class="custom-file-upload">
+                        <input class="title" type="file" id="img" name="image" (change)="onFileSelected($event)" />
+                        Choose a file
+                    </label>
+
+                    <div *ngIf="imageName" style="margin-top: 10px;">
+                        Selected file: <strong>{{ imageName }}</strong>
+                    </div>
+
+                    <button *ngIf="image" class="btn btn-primary mt-2" (click)="updateImage()">Update Profile
+                        Image</button>
+                </div>
+
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Fermer</button>
+            </div>
+        </div>
+    </div>
+</div>

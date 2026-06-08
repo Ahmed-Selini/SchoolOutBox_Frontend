@@ -99,7 +99,7 @@
 
 
     <!-- Modal -->
-    <div class="modal fade" id="exampleModalCenter" tabindex="-1" role="dialog"
+    <div class="modal fade modal-custom" id="exampleModalCenter" tabindex="-1" role="dialog"
       aria-labelledby="exampleModalCenterTitle" aria-hidden="true">
       <div class="modal-dialog modal-dialog-centered" role="document">
         <div class="modal-content">
@@ -153,8 +153,8 @@
     </div>
 
     <!-- Modal -->
-    <div class="modal fade" id="exampleModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle"
-      aria-hidden="true">
+    <div class="modal fade modal-custom" id="exampleModal" tabindex="-1" role="dialog"
+      aria-labelledby="exampleModalCenterTitle" aria-hidden="true">
       <div class="modal-dialog modal-dialog-centered" role="document">
         <div class="modal-content">
 
@@ -179,8 +179,8 @@
                 <label for="category">Category</label>
                 <select id="category" name="categoryId" [(ngModel)]="typeSupply.categoryId" required
                   #categoryInput="ngModel">
-                  <option [value]="null" disabled>-- Categories --</option>
-                  <option *ngFor="let cat of categories" [value]="cat.categoryId">
+                  <option [ngValue]="null" disabled>-- Categories --</option>
+                  <option *ngFor="let cat of categories" [value]="cat.categoryId + ''">
                     {{ cat.categoryName }}
                   </option>
                 </select>

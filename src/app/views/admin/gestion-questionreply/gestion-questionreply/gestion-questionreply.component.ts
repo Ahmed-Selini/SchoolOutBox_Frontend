@@ -181,7 +181,7 @@ export class GestionQuestionreplyComponent implements OnInit {
               title: 'Question Updated',
               text: 'The question has been successfully updated.'
             });
-            this.getAllQuestions(); 
+            this.getAllQuestions();
           },
           error: (err) => {
             console.error('Error updating question:', err);
@@ -197,4 +197,127 @@ export class GestionQuestionreplyComponent implements OnInit {
   }
 
 
+
+
+  questionId: any;
+  replyText: string = '';
+  editingReplyId: any = null;
+  replies: any[] = [];
+
+  /**
+   * Charge les réponses liées à une question spécifique
+   */
+  loadReplies(questionId: any): void {
+    this.questionId = questionId;
+    this.questionService.GetAllReplys().subscribe({
+      next: (res: any[]) => {
+        console.log('🔁 All replies:', res);
+
+        // Filtrage par questionId
+        this.replies = res
+          .filter(r => r.questionId == questionId)
+
+          // Tri par date décroissante
+          .sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime());
+
+        console.log('✅ Filtered and sorted replies:', this.replies);
+      },
+      error: (err) => {
+        console.error('❌ Error loading replies:', err);
+        Swal.fire('Error', 'Unable to load replies.', 'error');
+      }
+    });
+  }
+
+
+  /**
+   * Sauvegarde une nouvelle réponse ou met à jour une réponse existante
+   */
+  saveReply(): void {
+    if (!this.replyText.trim()) {
+      Swal.fire('Warning', 'Reply text cannot be empty.', 'warning');
+      return;
+    }
+
+    const userId = localStorage.getItem('userId');
+    if (!userId) {
+      Swal.fire('Error', 'User not authenticated.', 'error');
+      return;
+    }
+
+    if (this.editingReplyId != null) {
+      this.questionService.updateReply(this.editingReplyId, {
+        replyContent: this.replyText,
+        msgR: this.replyText,
+      }).subscribe({
+        next: () => {
+          this.loadReplies(this.questionId);
+          this.replyText = '';
+          this.editingReplyId = null;
+          Swal.fire('Updated', 'Reply updated successfully.', 'success');
+        },
+        error: (err) => {
+          console.error('❌ Error updating reply:', err);
+          Swal.fire('Error', 'Failed to update reply.', 'error');
+        }
+      });
+    } else {
+      const replyData = {
+        questionId: this.questionId,
+        userId: userId,
+        replyContent: this.replyText,
+        msgR: this.replyText,
+      };
+
+      this.questionService.CreateReply(replyData).subscribe({
+        next: () => {
+          this.loadReplies(this.questionId);
+          this.replyText = '';
+          Swal.fire('Added', 'Reply added successfully.', 'success');
+        },
+        error: (err) => {
+          console.error('❌ Error adding reply:', err);
+          Swal.fire('Error', 'Failed to add reply.', 'error');
+        }
+      });
+    }
+  }
+
+  /**
+   * Remplit le champ de texte pour modifier une réponse existante
+   */
+  editReply(reply: any): void {
+    this.replyText = reply.replyContent || reply.msgR || '';
+    this.editingReplyId = reply.replyId || reply.id;
+  }
+
+  /**
+   * Supprime une réponse avec confirmation
+   */
+  deleteReply(replyId: any): void {
+    console.log(replyId);
+    Swal.fire({
+      title: 'Are you sure?',
+      text: 'This reply will be permanently deleted.',
+      icon: 'warning',
+      showCancelButton: true,
+      confirmButtonText: 'Yes, delete it',
+      cancelButtonText: 'Cancel',
+    }).then((result) => {
+      if (result.isConfirmed) {
+        this.questionService.DeleteReply(replyId).subscribe({
+          next: () => {
+            this.loadReplies(this.questionId);
+            Swal.fire('Deleted', 'Reply deleted successfully.', 'success');
+          },
+          error: (err) => {
+            console.error('❌ Error deleting reply:', err);
+            Swal.fire('Error', 'Failed to delete reply.', 'error');
+          }
+        });
+      }
+    });
+  }
+
 }
+

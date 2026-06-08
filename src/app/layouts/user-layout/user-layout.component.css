@@ -63,3 +63,7 @@ body{
 .text-xlarge {
     font-size: 170% !important;
 }
+
+.pointer {
+  cursor: pointer;
+}

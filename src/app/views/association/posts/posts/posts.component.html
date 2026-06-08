@@ -1,0 +1,150 @@
+<main>
+
+    <body>
+        <link href="https://maxcdn.bootstrapcdn.com/font-awesome/4.3.0/css/font-awesome.min.css" rel="stylesheet">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-12">
+                    <div class="main-box clearfix">
+                        <div class="table-responsive">
+                            <div class="form-group">
+
+                            </div>
+                            <table class="table user-list">
+                                <thead>
+                                    <tr>
+                                        <th><span>Created By</span></th>
+                                        <th><span>Post Title</span></th>
+                                        <th><span>Post Context</span></th>
+                                        <th class="text-center"><span>Post Type</span></th>
+                                        <th><span>Post Date</span></th>
+                                        <th>&nbsp;</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr *ngFor="let item of posts">
+                                        <td style="text-align: center; vertical-align: middle;">
+                                            <div class="user-profile-box">
+                                                <div *ngIf="item?.profileImage">
+                                                    <img class="img-account-profile"
+                                                        [src]="getImagePath(item.profileImage)"
+                                                        alt="{{ item.userName }}">
+                                                </div>
+                                                <div class="user-info">
+                                                    <p class="user-name">{{item.userName}}</p>
+                                                </div>
+                                            </div>
+                                        </td>
+
+
+                                        <td>
+                                            {{item.title}}
+                                        </td>
+                                        <td>
+                                            {{ item.content }}
+                                        </td>
+                                        <td class="text-center">
+                                            {{item.postType}}
+
+                                        </td>
+                                        <td>
+                                            {{ item.postDate | date:'yyyy-MM-dd' }}
+                                        </td>
+                                        <td style="width: 20%;">
+                                            <!-- Bouton pour afficher les commentaires -->
+                                            <button class="viewCommentsButton" data-toggle="modal"
+                                                data-target="#commentsModal" (click)="loadComments(item.postId)">
+                                                <i class="fa fa-comments"></i>
+                                            </button>
+                                        </td>
+
+
+                                    </tr>
+
+                                </tbody>
+                            </table>
+                        </div>
+                        <!-- <ul class="pagination pull-right">
+							<li><a href="#"><i class="fa fa-chevron-left"></i></a></li>
+							<li><a href="#">1</a></li>
+							<li><a href="#">2</a></li>
+							<li><a href="#">3</a></li>
+							<li><a href="#">4</a></li>
+							<li><a href="#">5</a></li>
+							<li><a href="#"><i class="fa fa-chevron-right"></i></a></li>
+						</ul> -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+    </body>
+
+
+    <!-- Modal -->
+    <div class="modal fade" id="commentsModal" tabindex="-1" role="dialog" aria-labelledby="commentsModalLabel"
+        aria-hidden="true">
+        <div class="modal-dialog modal-lg" role="document">
+            <div class="modal-content">
+
+                <!-- Modal Header -->
+                <div class="modal-header">
+                    <h5 class="modal-title" id="commentsModalLabel">Comments</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+
+                <!-- Modal Body -->
+                <div class="modal-body">
+
+
+
+                    <div [ngClass]="{ 'scrollable-comments': comments.length > 2 }" class="p-3">
+                        <div *ngIf="comments.length === 0" class="text-muted text-center">No comments found.</div>
+
+                        <div *ngFor="let comment of comments" class="media mb-3 border p-2 rounded">
+                            <img [src]="getImagePath(comment.user?.profileImage)" class="mr-3 rounded-circle" alt="User"
+                                style="width: 50px; height: 50px;">
+                            <div class="media-body">
+                                <h6 class="mt-0 mb-1">{{ comment.user?.userName || 'Anonymous' }}</h6>
+                                <p class="mb-1">{{ comment.commentContent }}</p>
+                                <small class="text-muted">{{ comment.commentDate | date: 'short' }}</small>
+                                <div class="mt-1">
+                                    <div *ngIf="comment.userId ==currentUserId">
+                                        <button class="btn btn-outline-primary btn-sm mr-2"
+                                            (click)="editComment(comment)">Edit</button>
+                                        <button class="btn btn-outline-danger btn-sm"
+                                            (click)="deleteComment(comment.commentId)">Delete</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+
+                    <hr>
+
+                    <!-- Comment Form -->
+                    <div class="form-group">
+                        <textarea class="form-control" [(ngModel)]="commentText"
+                            placeholder="Write a comment..."></textarea>
+                    </div>
+                    <div class="text-right mb-3">
+                        <button class="btn btn-success btn-sm" (click)="saveComment()">
+                            {{ editingCommentId ? 'Update' : 'Add' }} Comment
+                        </button>
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+
+
+
+
+</main>

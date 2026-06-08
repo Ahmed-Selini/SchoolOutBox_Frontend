@@ -349,15 +349,20 @@ textarea {
     padding: 20px;
 }
 
+.modal.modal-custom .modal-dialog {
+  display: flex;
+  align-items: flex-start; 
+  margin-top: 200px; 
+}
 
 .containers {
     background-color: #f9f9f9;
-    padding: 30px 20px;
+    padding: 0px 20px;
     border-radius: 6px;
     box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
     width: 100%;
     max-width: 400px;
-    margin: 0 auto;
+    margin: px auto 0 auto; 
     display: flex;
     flex-direction: column;
     gap: 10px;

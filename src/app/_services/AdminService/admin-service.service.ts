@@ -21,7 +21,7 @@ export class AdminServiceService {
   }
 
   getOneRequestOffer(id: String): Observable<any> {
-    return this.http.get<any>(`${this.apiUrl}/${id}`);
+    return this.http.get<any>(`${this.apiUrl}/findOneRequestOffer/${id}`);
   }
 
   updateRequestOffer(id: String, data: any): Observable<any> {

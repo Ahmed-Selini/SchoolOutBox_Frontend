@@ -2,6 +2,7 @@ import { Component, OnDestroy, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { Subject } from 'rxjs';
 import { AuthService } from 'src/app/_services/Authentification/auth.service';
+import { UserService } from 'src/app/_services/UserServices/user.service';
 import Swal from 'sweetalert2';
 
 @Component({
@@ -20,9 +21,9 @@ export class AdminLayoutComponent implements OnInit, OnDestroy {
   };
 
   userName: any
-  profileImage:any
+  profileImage: any
   constructor(private ads: AuthService,
-    private router: Router) {
+    private router: Router, public ds: UserService) {
     this.userName = localStorage.getItem("userName")
     this.profileImage = localStorage.getItem("profileImage")
   }
@@ -84,6 +85,39 @@ export class AdminLayoutComponent implements OnInit, OnDestroy {
           text: 'An error occurred during logout. Please try again.',
           confirmButtonColor: '#d33',
           confirmButtonText: 'OK'
+        });
+      }
+    });
+  }
+
+  deleteUser(): void {
+    const id = localStorage.getItem('userId');
+
+    if (!id) {
+      console.error('User ID not found in localStorage.');
+      Swal.fire('Error', 'Unable to find the user ID.', 'error');
+      return;
+    }
+
+    Swal.fire({
+      title: 'Are you sure?',
+      text: 'This action will permanently delete the user.',
+      icon: 'warning',
+      showCancelButton: true,
+      confirmButtonText: 'Yes, delete',
+      cancelButtonText: 'Cancel'
+    }).then((result) => {
+      if (result.isConfirmed) {
+        this.ds.DeleteUser(id).subscribe({
+          next: () => {
+            Swal.fire('Deleted!', 'The user has been deleted.', 'success').then(() => {
+              this.logout();
+            });
+          },
+          error: (err) => {
+            console.error('Error while deleting user:', err);
+            Swal.fire('Error', 'User deletion failed.', 'error');
+          }
         });
       }
     });

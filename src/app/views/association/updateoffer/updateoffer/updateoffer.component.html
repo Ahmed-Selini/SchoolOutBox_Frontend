@@ -1,0 +1,97 @@
+<main *ngIf="dataIsLoaded">
+    <form #f="ngForm" (ngSubmit)="add(f)" novalidate [ngClass]="{ 'was-validated': f.submitted }">
+        <div class="container">
+            <h1>Update Fourniture</h1>
+            <p>Please fill in this form to update the Request Offer.</p>
+            <hr />
+
+            <!-- Fourniture Name -->
+            <label for="nameFourniture"><b>Fourniture Name</b></label>
+            <input type="text" id="nameFourniture" name="nameFourniture" required [(ngModel)]="formModel.nameFourniture"
+                #nameFourniture="ngModel" minlength="2" placeholder="Enter Fourniture Name" />
+            <div class="alert alert-danger" *ngIf="f.submitted && nameFourniture.invalid">
+                Name is required and must be at least 2 characters.
+            </div>
+
+            <!-- Description -->
+            <label for="description"><b>Description</b></label>
+            <textarea id="description" name="description" required [(ngModel)]="formModel.description"
+                #description="ngModel" minlength="5" placeholder="Enter description"></textarea>
+            <div class="alert alert-danger" *ngIf="f.submitted && description.invalid">
+                Description is required and must be at least 5 characters.
+            </div>
+
+            <!-- Region -->
+            <label for="region"><b>Region</b></label>
+            <select class="form-control" id="region" name="region" style="height: 50px;" required [(ngModel)]="selectedRegion"
+                #region="ngModel" >
+                <option value="">Select a Region</option>
+                <option *ngFor="let r of regionList" [value]="r">{{ r }}</option>
+            </select>
+            <div class="alert alert-danger" *ngIf="f.submitted && region.invalid">
+                Region is required.
+            </div>
+
+            <!-- Category -->
+            <label for="categoryId"><b>Category</b></label>
+            <select id="categoryId" name="categoryId" required [(ngModel)]="selectedCategoryId"
+                (change)="onCategoryChange()" #categoryId="ngModel">
+                <option value="">Select a Category</option>
+                <option *ngFor="let cat of categories" [value]="cat.categoryId">{{ cat.categoryName }}</option>
+            </select>
+            <div class="alert alert-danger" *ngIf="f.submitted && categoryId.invalid">
+                Category is required.
+            </div>
+
+            <!-- Supply Types -->
+            <div *ngIf="filteredSupplyTypes.length > 0" style="margin-top: 1rem;">
+                <label><b>Supply Types</b></label>
+                <div *ngFor="let supply of filteredSupplyTypes" class="form-check">
+                    <input type="checkbox" class="form-check-input" [id]="'supply-' + supply.typeId"
+                        [value]="supply.typeId" (change)="onSupplyTypeToggle($event)"
+                        [checked]="selectedSupplyTypeIds.includes(supply.typeId)" />
+                    <label class="form-check-label" [for]="'supply-' + supply.typeId">{{ supply.typeName }}</label>
+                </div>
+                <div class="alert alert-danger" *ngIf="f.submitted && selectedSupplyTypeIds.length === 0">
+                    Please select at least one Supply Type.
+                </div>
+            </div>
+
+            <!-- Current Image -->
+            <div *ngIf="imagePreviewUrl" style="margin-top: 1rem;">
+                <p><b>Current Image:</b> {{ imageFileName }}</p>
+                <img [src]="imagePreviewUrl" width="200" alt="Current Image" />
+            </div>
+
+            <!-- Upload New Image -->
+            <label for="image"><b>Upload New Image</b></label>
+            <input type="file" id="image" name="image" (change)="onFileSelected($event)" />
+            <div class="alert alert-danger" *ngIf="f.submitted && !image && !imagePreviewUrl">
+                Image is required.
+            </div>
+
+            <!-- Transaction Date -->
+            <label for="trandate"><b>Transaction Date</b></label>
+            <input type="date" id="trandate" name="trandate" required [(ngModel)]="formModel.trandate"
+                #trandate="ngModel" />
+            <div class="alert alert-danger" *ngIf="f.submitted && trandate.invalid">
+                Transaction date is required.
+            </div>
+
+            <!-- Arrival Date -->
+            <label for="arrivaldate"><b>Arrival Date</b></label>
+            <input type="date" id="arrivaldate" name="arrivaldate" required [(ngModel)]="formModel.arrivaldate"
+                #arrivaldate="ngModel" />
+            <div class="alert alert-danger" *ngIf="f.submitted && arrivaldate.invalid">
+                Arrival date is required.
+            </div>
+
+            <!-- Submit -->
+            <button type="submit" class="registerbtn">Update Fourniture</button>
+        </div>
+
+        <div style="text-align: right; padding: 1rem;">
+            <a routerLink="/admin/gestionrequestsoffer" class="button">Return To Requests Offers</a>
+        </div>
+    </form>
+</main>

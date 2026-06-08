@@ -3,6 +3,7 @@ import { CommonModule } from '@angular/common';
 
 import { MySupplyRoutingModule } from './my-supply-routing.module';
 import { MySupplyComponent } from './my-supply/my-supply.component';
+import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 
 
 @NgModule({
@@ -11,7 +12,7 @@ import { MySupplyComponent } from './my-supply/my-supply.component';
   ],
   imports: [
     CommonModule,
-    MySupplyRoutingModule
+    MySupplyRoutingModule,FormsModule,ReactiveFormsModule
   ]
 })
 export class MySupplyModule { }

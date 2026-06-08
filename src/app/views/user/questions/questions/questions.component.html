@@ -1,0 +1,178 @@
+<!-- start page-title -->
+<section class="page-title">
+    <div class="page-title-container">
+        <div class="page-title-wrapper">
+            <div class="container">
+                <div class="row">
+                    <div class="col col-xs-12">
+                        <h2>All Questions</h2>
+                        <ol class="breadcrumb">
+                            <li><a routerLink="/">Home</a></li>
+                            <li>Question</li>
+                        </ol>
+                    </div>
+                </div> <!-- end row -->
+            </div> <!-- end container -->
+        </div>
+    </div>
+</section>
+<!-- end page-title -->
+<!-- event-area start -->
+<div class="event-area section-padding">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-6 col-md-offset-3">
+                <div class="section-title section-title2 text-center">
+                    <div class="thumb-text">
+                        <span>QUESTIONS</span>
+                    </div>
+                    <h2>View all questions</h2>
+                    <p>You can ask anythink you want to knew.</p>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-12">
+                <div class="event-item" *ngFor="let item of questions">
+                    <div class="event-img">
+                        <div *ngIf="item?.profileImage">
+                            <img class="img-account-profile" [src]="getImagePath(item.profileImage)"
+                                alt="{{ item.userName }}"
+                                style="width: 320px; height: 165px; object-fit: cover; border-radius: 8px;">
+                        </div>
+                    </div>
+                    <div class="event-text">
+                        <div class="event-left">
+                            <div class="event-l-text">
+                                <span>{{ item.createdAt | date: 'MMM' | uppercase }}</span>
+                                <h4>{{ item.createdAt | date: 'dd' }}</h4>
+                            </div>
+                        </div>
+                        <div class="event-right">
+                            <ul>
+                                <li><i class="ti-user"></i> {{ item.userName }}</li>
+                                <li><i class="ti-location-pin"></i></li>
+                            </ul>
+                            <h2>
+                            </h2>
+                            <p>{{item.msgQ}}</p>
+                            <div style="width: 20%; display: flex; gap: 8px; align-items: center;">
+                                <!-- Bouton Voir réponses -->
+                                <button class="viewCommentsButton" title="Voir les réponses de l'utilisateur"
+                                    data-toggle="modal" data-target="#repliesModal"
+                                    (click)="loadReplies(item.questionId)">
+                                    <i class="fa fa-eye"></i>
+                                </button>
+
+                                <!-- Actions visibles uniquement pour le créateur -->
+                                <ng-container *ngIf="item.userId === userId">
+                                    <!-- Bouton Update -->
+                                    <button class="updateButton" data-toggle="modal" data-target="#updateQuestionModal"
+                                        (click)="openUpdateForm(item.questionId)">
+                                        <i class="fa fa-pencil"></i>
+                                    </button>
+
+                                    <!-- Delete Question -->
+                                    <button class="deleteButton" (click)="confirmDeleteQuestion(item.questionId)">
+                                        <i class="fa fa-trash-o"></i>
+                                    </button>
+                                </ng-container>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="shape1"><img src="assets/images/event/1.png" alt=""></div>
+    <div class="shape2"><img src="assets/images/event/2.png" alt=""></div>
+</div>
+<!-- event-area start -->
+
+
+<!-- Update Question Modal -->
+<div class="modal fade" id="updateQuestionModal" tabindex="-1" role="dialog" aria-labelledby="updateQuestionModalTitle"
+    aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered" role="document">
+        <div class="modal-content">
+
+            <div class="modal-header">
+                <h5 class="modal-title" id="updateQuestionModalTitle">Update Question</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span>&times;</span>
+                </button>
+            </div>
+
+            <form (ngSubmit)="updateQuestion()" #updateForm="ngForm">
+                <div class="modal-body">
+                    <div class="form-group">
+                        <label>Message</label>
+                        <textarea name="msgQ" class="form-control" required
+                            [(ngModel)]="selectedQuestion.msgQ"></textarea>
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal"
+                        #closeUpdateModalBtn>Close</button>
+                    <button type="submit" class="btn btn-primary">Update Question</button>
+                </div>
+            </form>
+
+        </div>
+    </div>
+</div>
+
+
+<!-- Modal for Replies -->
+<div class="modal fade" id="repliesModal" tabindex="-1" role="dialog" aria-labelledby="repliesModalLabel"
+    aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+
+            <!-- Modal Header -->
+            <div class="modal-header">
+                <h5 class="modal-title" id="repliesModalLabel">Replies</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+
+            <!-- Modal Body -->
+            <div class="modal-body">
+                <!-- Replies List -->
+                <div [ngClass]="{ 'scrollable-replies': replies.length > 2 }" class="p-3">
+
+                    <div *ngIf="replies.length === 0" class="text-muted text-center">No replies found.</div>
+
+                    <div *ngFor="let reply of replies" class="media mb-3 border p-2 rounded">
+                        <img [src]="getImagePath(reply.user?.profileImage)" class="mr-3 rounded-circle"
+                            style="width: 50px; height: 50px;" />
+                        <div class="media-body">
+                            <h6 class="mt-0 mb-1">{{ reply.user?.userName || 'Anonymous' }}</h6>
+                            <p class="mb-1">{{ reply.msgR }}</p>
+                            <small class="text-muted">{{ reply.createdAt | date: 'short' }}</small>
+                            <div class="mt-1" *ngIf="reply.userId === userId">
+                                <button class="btn btn-outline-primary btn-sm mr-2"
+                                    (click)="editReply(reply)">Edit</button>
+                                <button class="btn btn-outline-danger btn-sm"
+                                    (click)="deleteReply(reply.replyId)">Delete</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <hr>
+                <!-- Reply Form -->
+                <div class="form-group">
+                    <textarea class="form-control" [(ngModel)]="replyText" placeholder="Write a reply..."></textarea>
+                </div>
+                <div class="text-right mb-3">
+                    <button class="btn btn-success btn-sm" (click)="saveReply()">
+                        {{ editingReplyId ? 'Update' : 'Add' }}
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

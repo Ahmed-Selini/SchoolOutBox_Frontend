@@ -3,6 +3,7 @@ import { CommonModule } from '@angular/common';
 
 import { RequestsupplyUserRoutingModule } from './requestsupply-user-routing.module';
 import { RequestsupplyUserComponent } from './requestsupply-user/requestsupply-user.component';
+import { FormsModule } from '@angular/forms';
 
 
 @NgModule({
@@ -11,7 +12,7 @@ import { RequestsupplyUserComponent } from './requestsupply-user/requestsupply-u
   ],
   imports: [
     CommonModule,
-    RequestsupplyUserRoutingModule
+    RequestsupplyUserRoutingModule,FormsModule
   ]
 })
 export class RequestsupplyUserModule { }

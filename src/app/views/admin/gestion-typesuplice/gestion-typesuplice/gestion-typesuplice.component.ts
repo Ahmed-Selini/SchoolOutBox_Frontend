@@ -13,7 +13,7 @@ export class GestionTypesupliceComponent implements OnInit {
 
   typeSupply: any = {
     typeName: '',
-    categoryId: null
+    categoryId: ""
   };
 
   typeSupplyList: any[] = [];

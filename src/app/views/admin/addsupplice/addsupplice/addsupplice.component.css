@@ -1,0 +1,205 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* General Styles */
+body {
+  font-family: 'Roboto', sans-serif;
+  background-color: #f9f9f9;
+  color: #333;
+  line-height: 1.6;
+}
+
+.container {
+  max-width: 600px;
+  margin: 50px auto;
+  padding: 24px;
+  background-color: #fff;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+h1 {
+  margin-bottom: 12px;
+  font-size: 24px;
+  color: #333;
+}
+
+p {
+  margin-bottom: 20px;
+  color: #666;
+}
+
+hr {
+  border: 1px solid #eee;
+  margin: 24px 0;
+}
+
+/* Input, Textarea and Select Styles */
+input[type="text"],
+input[type="password"],
+input[type="email"],
+input[type="date"],
+textarea,
+select {
+  width: 100%;
+  padding: 14px;
+  margin-bottom: 18px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  background-color: #f1f1f1;
+  font-size: 15px;
+  text-decoration-color: #222;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  background-color: #e8e8e8;
+  outline: none;
+  border-color: #04AA6D;
+  text-decoration-color: #222;
+}
+
+/* File Input Style */
+input[type="file"] {
+  padding: 8px;
+  background-color: #f1f1f1;
+  border-radius: 6px;
+  width: 100%;
+  margin-bottom: 20px;
+}
+
+/* Labels */
+label {
+  font-weight: 600;
+  margin-bottom: 6px;
+  display: block;
+  color: #222;
+}
+
+/* Button */
+.registerbtn {
+  background-color: #04AA6D;
+  color: white;
+  padding: 14px 20px;
+  margin-top: 10px;
+  border: none;
+  cursor: pointer;
+  width: 100%;
+  border-radius: 6px;
+  font-size: 16px;
+  transition: background-color 0.3s ease;
+}
+
+.registerbtn:disabled {
+  background-color: #a5d6c2;
+  cursor: not-allowed;
+}
+
+.registerbtn:hover {
+  background-color: #038e5a;
+}
+
+/* Alerts */
+.alert {
+  color: #b94a48;
+  background-color: #f2dede;
+  border: 1px solid #ebccd1;
+  padding: 10px;
+  border-radius: 6px;
+  font-size: 14px;
+  margin-bottom: 15px;
+}
+
+/* Return Button */
+a {
+  text-decoration: none;
+  color: dodgerblue;
+}
+
+a.button {
+  display: inline-flex;
+  align-items: center;
+  background: transparent;
+  border: none;
+  font-weight: bold;
+  font-size: 14px;
+  padding: 0;
+}
+
+a.button .circle {
+  width: 3rem;
+  height: 3rem;
+  background: hotpink;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 12px;
+  transition: width 0.3s ease;
+}
+
+a.button .circle .icon.arrow {
+  width: 1.125rem;
+  height: 0.125rem;
+  background: white;
+  position: relative;
+}
+
+a.button .circle .icon.arrow::before {
+  content: '';
+  position: absolute;
+  top: -6px;
+  right: -1px;
+  width: 0.6rem;
+  height: 0.6rem;
+  border-top: 2px solid white;
+  border-right: 2px solid white;
+  transform: rotate(45deg);
+}
+
+a.button .button-text {
+  color: #333;
+  text-transform: uppercase;
+  transition: color 0.3s ease;
+}
+
+a.button:hover .circle {
+  width: 100%;
+}
+
+a.button:hover .button-text {
+  color: white;
+}
+
+a.button:hover .circle .icon.arrow {
+  transform: translate(10px);
+}
+
+/* Responsive Design */
+@media (max-width: 600px) {
+  .container {
+    padding: 16px;
+  }
+
+  a.button {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  a.button .button-text {
+    margin-top: 8px;
+    margin-left: 0;
+  }
+}
+
+
+.supply-option {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem; 
+    margin-bottom: 0.5rem; 
+}

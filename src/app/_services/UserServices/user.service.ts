@@ -29,7 +29,7 @@ export class UserService {
     return this.http.get<any>(`${this.apiUrl}/${id}`);
   }
 
-  updateUser(id: string, userData: any) {
+  updateUser(id: any, userData: any) {
     return this.http.put(`${this.apiUrl}/${id}`, userData);
   }
 
@@ -41,6 +41,8 @@ export class UserService {
     return this.http.put(`${this.apiUrl}/block/${id}`, {});
   }
 
-
+  updateProfileImage(id: any, userData: any) {
+    return this.http.put(`${this.apiUrl}/updateUserImage/${id}`, userData);
+  }
 
 }

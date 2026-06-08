@@ -1,1 +1,90 @@
-<p>association-layout works!</p>
+<!-- SIDEBAR -->
+<section id="sidebar" [ngClass]="status ? 'hide' : ''">
+    <a routerLink="/admin" class="brand" style="margin-left: 23px;">
+      <!-- <i class='bx bxs-smile'></i> -->
+      <!-- <span class="text">Lab Jeunes Sport</span> -->
+    </a>
+    <ul class="side-menu top">
+      <li class="active">
+        <a routerLink="/association">
+          <i class='bx bxs-dashboard'></i>
+          <span class="text">Tableau de bord</span>
+        </a>
+      </li>
+      <li>
+        <a routerLink="/association/getrequestoffer">
+          <i class="bx bx-movie"></i>
+          <span class="text">Request-Offer</span>
+        </a>
+      </li>
+      <li>
+        <a routerLink="/association/getrequestsuplice">
+          <i class="bx bx-movie"></i>
+          <span class="text">Request-supply</span>
+        </a>
+      </li>
+      <li>
+        <a routerLink="/association/posts">
+          <i class="bx bx-movie"></i>
+          <span class="text">View posts</span>
+        </a>
+      </li>
+      <li>
+        <a routerLink="/association/questions">
+          <i class="bx bx-movie"></i>
+          <span class="text">Questions</span>
+        </a>
+      </li>
+      
+  
+    </ul>
+    <ul class="side-menu">
+      <li>
+      <a routerLink="myaccount" class="logout" >
+        <i class='bx bxs-edit'></i>
+        <span class="text">update Account</span>
+      </a>
+       <li>
+      <a style="cursor: pointer;" class="logout" (click)="deleteUser()">
+        <i class='bx bxs-trash'></i>
+        <span class="text">Delete</span>
+      </a>
+    </li>
+      <li>
+        <a style="cursor: pointer;" class="logout" (click)="logout()">
+          <i class='bx bxs-log-out-circle'></i>
+          <span class="text">Logout</span>
+        </a>        
+      </li>
+    </ul>
+  </section>
+  <!-- SIDEBAR -->
+  <!-- CONTENT -->
+  <section id="content">
+    <!-- NAVBAR -->
+    <nav>
+      <i (click)="addToggle()" class='bx bx-menu'></i>
+      <!-- <a href="#" class="nav-link">Categories</a> -->
+      
+      <!-- <a class="profile">
+        <img src="../../../assets/images/cta.jpg" alt="ddd">
+        &nbsp;
+        &nbsp;
+        <span>hhhgghhghghg</span>
+  
+      </a> -->
+      <a class="profile" >
+        <img [src]="getImagePath(profileImage)" alt="{{userName }}">
+        &nbsp;
+        &nbsp;
+        <span>{{userName}}</span>
+  
+      </a>
+  
+    </nav>
+    <!-- NAVBAR -->
+    <!-- MAIN -->
+    <router-outlet></router-outlet>
+    <!-- MAIN -->
+  </section>
+  <!-- CONTENT -->

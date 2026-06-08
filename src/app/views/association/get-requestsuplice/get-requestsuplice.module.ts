@@ -3,6 +3,7 @@ import { CommonModule } from '@angular/common';
 
 import { GetRequestsupliceRoutingModule } from './get-requestsuplice-routing.module';
 import { GetRequestsupliceComponent } from './get-requestsuplice/get-requestsuplice.component';
+import { FormsModule } from '@angular/forms';
 
 
 @NgModule({
@@ -11,7 +12,7 @@ import { GetRequestsupliceComponent } from './get-requestsuplice/get-requestsupl
   ],
   imports: [
     CommonModule,
-    GetRequestsupliceRoutingModule
+    GetRequestsupliceRoutingModule,FormsModule
   ]
 })
 export class GetRequestsupliceModule { }

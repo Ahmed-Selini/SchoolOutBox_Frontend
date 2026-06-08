@@ -12,13 +12,6 @@ declare var bootstrap: any;
 })
 export class GestionRequestsofferComponent implements OnInit {
 
-  @ViewChild('modalRef') modalRef!: ElementRef;
-
-  openModal() {
-    const modal = new bootstrap.Modal(this.modalRef.nativeElement);
-    modal.show();
-  }
-
 
   requests: any[] = [];
   allRequests: any[] = [];
@@ -47,6 +40,8 @@ export class GestionRequestsofferComponent implements OnInit {
       next: (data) => {
         this.allRequests = data;
         this.requests = data;
+        console.log(this.allRequests);
+        console.log(this.requests);
       },
       error: (err) => {
         console.error('Error while fetching request offers:', err);
@@ -110,9 +105,11 @@ export class GestionRequestsofferComponent implements OnInit {
     });
   }
 
-  goToUpdate(id: string): void {
-    this.router.navigate(['/admin/gestionrequestsoffer/updaterequest', id]);
-  }
+  goToUpdate(id: string) {
+  this.router.navigate(['/admin/gestionrequestsoffer/updateoffer'],{
+    queryParams:{code:id}
+  });
+}
 
   toggleVerify(id: string, currentStatus: number): void {
     const newStatus = currentStatus == 0 ? 1 : 0;
@@ -141,6 +138,20 @@ export class GestionRequestsofferComponent implements OnInit {
   }
 
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 // onRegionChange(event: Event): void {

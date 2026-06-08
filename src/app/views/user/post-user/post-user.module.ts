@@ -3,6 +3,7 @@ import { CommonModule } from '@angular/common';
 
 import { PostUserRoutingModule } from './post-user-routing.module';
 import { PostUserComponent } from './post-user/post-user.component';
+import { FormsModule } from '@angular/forms';
 
 
 @NgModule({
@@ -11,7 +12,7 @@ import { PostUserComponent } from './post-user/post-user.component';
   ],
   imports: [
     CommonModule,
-    PostUserRoutingModule
+    PostUserRoutingModule,FormsModule
   ]
 })
 export class PostUserModule { }

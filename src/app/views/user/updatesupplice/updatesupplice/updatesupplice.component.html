@@ -1,0 +1,149 @@
+<!-- start page-title -->
+<section class="page-title">
+    <div class="page-title-container">
+        <div class="page-title-wrapper">
+            <div class="container">
+                <div class="row">
+                    <div class="col col-xs-12">
+                        <h2>Update Request Supplice</h2>
+                        <ol class="breadcrumb">
+                            <li><a routerLink="/">Home</a></li>
+                            <li>Request Supplice</li>
+                        </ol>
+                    </div>
+                </div> <!-- end row -->
+            </div> <!-- end container -->
+        </div>
+    </div>
+</section>
+<!-- end page-title -->
+
+<!-- volunteer-area-start -->
+<div class="volunteer-area">
+    <div class="volunteer-wrap section-padding">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6 col-md-offset-3">
+                    <div class="section-title section-title2 text-center">
+                        <div class="thumb-text">
+                            <span>Welcome</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="volunteer-item">
+                        <div class="volunteer-img-wrap">
+                            <div class="volunter-img">
+                                <img src="../../../../../assets/images/request-supply.png" alt="">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="volunteer-contact">
+                        <div class="volunteer-contact-form">
+                            <form *ngIf="dataIsLoaded" #f="ngForm" (ngSubmit)="add(f)" novalidate
+                                class="contact-validation-active" [ngClass]="{ 'was-validated': f.submitted }">
+                                <div class="row">
+                                    <h2>Update Fourniture</h2>
+                                    <p>Please fill in this form to update the Request supplice.</p>
+
+                                    <!-- Name Fourniture -->
+                                    <div class="col-lg-6 col-md-6 col-sm-6 col-12 form-group">
+                                        <input type="text" class="form-control" name="nameFourniture"
+                                            id="nameFourniture" placeholder="Fourniture Name" required
+                                            [(ngModel)]="formModel.nameFourniture" minlength="2"
+                                            #nameFourniture="ngModel" />
+                                        <div class="text-danger"
+                                            *ngIf="nameFourniture?.touched && nameFourniture?.errors?.['required']">
+                                            Name is required
+                                        </div>
+                                        <div class="text-danger"
+                                            *ngIf="nameFourniture?.touched && nameFourniture?.errors?.['minlength']">
+                                            Minimum 2 characters
+                                        </div>
+                                    </div>
+
+                                    <!-- Description -->
+                                    <div class="col-lg-6 col-md-6 col-sm-6 col-12 form-group">
+                                        <textarea class="form-control" name="description" id="description"
+                                            placeholder="Description" required [(ngModel)]="formModel.description"
+                                            minlength="5" #description="ngModel"></textarea>
+                                        <div class="text-danger"
+                                            *ngIf="description?.touched && description?.errors?.['required']">
+                                            Description is required
+                                        </div>
+                                        <div class="text-danger"
+                                            *ngIf="description?.touched && description?.errors?.['minlength']">
+                                            Minimum 5 characters
+                                        </div>
+                                    </div>
+
+                                    <!-- Region -->
+                                    <div class="col-lg-6 col-md-6 col-sm-6 col-12 form-group">
+                                        <select class="form-control" name="region" id="region" required
+                                            [(ngModel)]="selectedRegion" #region="ngModel">
+                                            <option value="" disabled>Select a Region</option>
+                                            <option *ngFor="let r of regionList" [value]="r">{{ r }}</option>
+                                        </select>
+                                        <div class="text-danger"
+                                            *ngIf="region?.touched && region?.errors?.['required']">Region is required
+                                        </div>
+                                    </div>
+
+                                    <!-- Category -->
+                                    <div class="col-lg-6 col-md-6 col-sm-6 col-12 form-group">
+                                        <select class="form-control" id="category" name="category" required
+                                            [(ngModel)]="selectedCategoryId" (change)="onCategoryChange()"
+                                            #category="ngModel">
+                                            <option value="" disabled>Select a Category</option>
+                                            <option *ngFor="let cat of categories" [value]="cat.categoryId">
+                                                {{ cat.categoryName }}
+                                            </option>
+                                        </select>
+                                        <div class="text-danger"
+                                            *ngIf="category?.touched && category?.errors?.['required']">Category is
+                                            required
+                                        </div>
+                                    </div>
+
+                                    <!-- Supply Types -->
+                                    <div class="col-12 form-group" *ngIf="filteredSupplyTypes.length > 0">
+                                        <label><b>Supply Types</b></label>
+                                        <div *ngFor="let supply of filteredSupplyTypes">
+                                            <input type="checkbox" [value]="supply.typeId"
+                                                (change)="onSupplyTypeToggle($event)"
+                                                [checked]="selectedSupplyTypeIds.includes(supply.typeId)" />
+                                            <label>{{ supply.typeName }}</label>
+                                        </div>
+                                        <div class="text-danger"
+                                            *ngIf="selectedSupplyTypeIds.length === 0 && f.submitted">
+                                            Please select at least one Supply Type.
+                                        </div>
+                                    </div>
+
+                                    <!-- Submit -->
+                                    <div class="submit-area col-lg-12 col-12">
+                                        <button type="submit" class="theme-btn submit-btn">Update Request Offer</button>
+                                        <div id="loader"><i class="ti-reload"></i></div>
+                                    </div>
+
+                                </div>
+
+                                <!-- Success/Error handling -->
+                                <div class="clearfix error-handling-messages">
+                                    <div id="success">Request updated successfully!</div>
+                                    <div id="error">Error occurred. Please try again later.</div>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

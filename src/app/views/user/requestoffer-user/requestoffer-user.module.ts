@@ -3,6 +3,7 @@ import { CommonModule } from '@angular/common';
 
 import { RequestofferUserRoutingModule } from './requestoffer-user-routing.module';
 import { RequestofferUserComponent } from './requestoffer-user/requestoffer-user.component';
+import { FormsModule } from '@angular/forms';
 
 
 @NgModule({
@@ -11,7 +12,7 @@ import { RequestofferUserComponent } from './requestoffer-user/requestoffer-user
   ],
   imports: [
     CommonModule,
-    RequestofferUserRoutingModule
+    RequestofferUserRoutingModule, FormsModule
   ]
 })
 export class RequestofferUserModule { }

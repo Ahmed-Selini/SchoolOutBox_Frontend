@@ -29,22 +29,25 @@
                     </li>
                     <li><a routerLink="/aboutus">About</a></li>
                     <li class="menu-item-has-children">
-                        <a routerLink="/blog">Blog</a>
-                    </li>
-                    <li class="menu-item-has-children">
-                        <a routerLink="/">Post</a>
+                        <a href="javascript:void(0)" class="pointer">Question</a>
                         <ul class="sub-menu">
-                            <li><a routerLink="/post-user">View Posts</a></li>
-                            <li><a routerLink="/create-post">Create Post</a></li>
+                            <li><a (click)="navigateIfLoggedIn('/questions')" class="pointer">View Questions</a></li>
+                            <li><a (click)="navigateIfLoggedIn('/createquestion')" class="pointer">Create Question</a>
+                            </li>
                         </ul>
                     </li>
+                    <li><a (click)="navigateIfLoggedIn('/post-user')" class="pointer">Post</a></li>
                     <li class="menu-item-has-children">
-                        <a routerLink="/">Requests</a>
+                        <a href="javascript:void(0)" class="pointer">Requests</a>
                         <ul class="sub-menu">
-                            <li><a routerLink="/requestoffer-user">Request Offer</a></li>
-                            <li><a routerLink="/requestsupply-user">Resquest Supply</a></li>
+                            <li><a (click)="navigateIfLoggedIn('/requestoffer-user')" class="pointer">Request Offer</a>
+                            </li>
+                            <li><a (click)="navigateIfLoggedIn('/requestsupply-user')" class="pointer">Request
+                                    Supply</a></li>
                         </ul>
                     </li>
+
+
                     <li><a routerLink="/contact">Contact</a></li>
                 </ul>
             </div><!-- end of nav-collapse -->
@@ -69,22 +72,36 @@
                     <ul class="dropdown-menu user-dropdown-menu" [class.show]="isMenuOpen"
                         aria-labelledby="userDropdown">
                         <li>
-                            <!-- Button trigger modal -->
-                            <button type="button" class="dropdown-item" data-toggle="modal" data-target="#ViewA">
+                            <a routerLink="/my-account" class="dropdown-item" goToMyAc>
                                 My Account
-                            </button>
-
+                            </a>
                         </li>
                         <br>
                         <li>
-                            <button type="button" class="dropdown-item" data-toggle="modal"
-                                data-target="#exampleModalCenter">
-                                Update Account
-                            </button>
+                            <a routerLink="/my-offer" class="dropdown-item" goToMyAc>
+                                My Offers
+                            </a>
+                        </li>
+                        <br>
+                        <li>
+                            <a routerLink="/my-supply" class="dropdown-item" goToMyAc>
+                                My Supplices
+                            </a>
+                        </li>
+                        <br>
+                        <li>
+                            <a routerLink="/my-question" class="dropdown-item" goToMyAc>
+                                My Questions
+                            </a>
                         </li>
                         <li>
                             <hr class="dropdown-divider">
                         </li>
+                        <li>
+                            <a class="dropdown-item" (click)="deleteUser()" style="cursor: pointer;">Delete Account</a>
+                        </li>
+
+                        <br>
                         <li><a class="dropdown-item" (click)="logout()" style="cursor: pointer;">Logout</a></li>
 
                     </ul>
@@ -160,72 +177,3 @@
     </div>
 </footer>
 <!-- end tp-site-footer -->
-
-
-<!-- Modal -->
-<div class="modal fade" id="ViewA" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle">
-    <div class="modal-dialog modal-dialog-centered" role="document">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h5 class="modal-title" id="exampleModalLongTitle">Modal title</h5>
-                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                    <span aria-hidden="true">&times;</span>
-                </button>
-            </div>
-
-            <div class="modal-body">
-                <div class="container bootdey flex-grow-1 container-p-y">
-                    <div class="media align-items-center py-3 mb-3">
-                        <img src="https://bootdey.com/img/Content/avatar/avatar1.png" alt=""
-                            class="d-block ui-w-100 rounded-circle">
-                    </div>
-
-                    <div class="card mb-4" *ngIf="user">
-                        <div class="card-body">
-                            <h6 class="mt-4 mb-3">Personal info</h6>
-
-                            <table class="table user-view-table m-0">
-                                <tbody>
-                                    <tr>
-                                        <td>Registered:</td>
-                                        <td>{{ user.createdAt | date:'yyyy-MM-dd' }}</td>
-                                    </tr>
-                                    <tr>
-                                        <td>Verified:</td>
-                                        <td><span class="fa fa-check text-primary"></span>&nbsp; Yes</td>
-                                    </tr>
-                                    <tr>
-                                        <td>Role:</td>
-                                        <td>{{ user.role || 'User' }}</td>
-                                    </tr>
-                                    <tr>
-                                        <td>Status:</td>
-                                        <td><span class="badge badge-outline-success">Active</span></td>
-                                    </tr>
-                                    <tr>
-                                        <td>Username:</td>
-                                        <td>{{ user.username }}</td>
-                                    </tr>
-                                    <tr>
-                                        <td>Name:</td>
-                                        <td>{{ user.name }}</td>
-                                    </tr>
-                                    <tr>
-                                        <td>Email:</td>
-                                        <td>{{ user.email }}</td>
-                                    </tr>
-                                </tbody>
-                            </table>
-
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="modal-footer">
-                <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
-                <button type="button" class="btn btn-primary">Save changes</button>
-            </div>
-        </div>
-    </div>
-</div>

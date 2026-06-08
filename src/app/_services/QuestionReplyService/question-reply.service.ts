@@ -47,15 +47,15 @@ export class QuestionReplyService {
     return this.http.get<any>(`${this.apiUrlComm}/`);
   }
 
-  DeleteReply(id: string): Observable<any> {
+  DeleteReply(id: any): Observable<any> {
     return this.http.delete(`${this.apiUrlComm}/${id}`);
   }
 
-  getReplyById(id: string): Observable<any> {
+  getReplyById(id: any): Observable<any> {
     return this.http.get<any>(`${this.apiUrlComm}/${id}`);
   }
 
-  updateReply(id: string, userData: any) {
+  updateReply(id: any, userData: any) {
     return this.http.put(`${this.apiUrlComm}/${id}`, userData);
   }
 }

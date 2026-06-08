@@ -1,0 +1,120 @@
+<main>
+    <link href="https://maxcdn.bootstrapcdn.com/font-awesome/4.3.0/css/font-awesome.min.css" rel="stylesheet" />
+
+    <form #f="ngForm" (ngSubmit)="add(f)" novalidate class="needs-validation"
+        [ngClass]="{ 'was-validated': f.submitted }">
+        <div class="container">
+            <h1>Add Fourniture</h1>
+            <p>Please fill in this form to create a Request Offer.</p>
+            <hr />
+
+            <!-- Name -->
+            <label for="nameFourniture"><b>Fourniture Name</b></label>
+            <input type="text" id="nameFourniture" name="nameFourniture" required ngModel minlength="2"
+                placeholder="Enter Fourniture Name" #nameFourniture="ngModel" />
+            <div class="alert alert-danger" *ngIf="nameFourniture?.touched && nameFourniture?.errors?.['required']">
+                Name is required
+            </div>
+            <div class="alert alert-danger" *ngIf="nameFourniture?.touched && nameFourniture?.errors?.['minlength']">
+                Minimum 2 characters
+            </div>
+
+            <!-- Description -->
+            <label for="description"><b>Description</b></label>
+            <textarea id="description" name="description" required ngModel minlength="5" placeholder="Enter description"
+                #description="ngModel"></textarea>
+            <div class="alert alert-danger" *ngIf="description?.touched && description?.errors?.['required']">
+                Description is required
+            </div>
+            <div class="alert alert-danger" *ngIf="description?.touched && description?.errors?.['minlength']">
+                Minimum 5 characters
+            </div>
+
+            <!-- Region -->
+            <label for="region"><b>Region</b></label>
+            <select class="form-control" name="region" required [(ngModel)]="selectedRegion" #region="ngModel">
+                <option value="">Select a Region</option>
+                <option value="Tunis">Tunis</option>
+                <option value="Ariana">Ariana</option>
+                <option value="Ben Arous">Ben Arous</option>
+                <option value="Manouba">Manouba</option>
+                <option value="Nabeul">Nabeul</option>
+                <option value="Zaghouan">Zaghouan</option>
+                <option value="Bizerte">Bizerte</option>
+                <option value="Beja">Beja</option>
+                <option value="Jendouba">Jendouba</option>
+                <option value="Kef">Kef</option>
+                <option value="Siliana">Siliana</option>
+                <option value="Kairouan">Kairouan</option>
+                <option value="Kasserine">Kasserine</option>
+                <option value="Sidi Bouzid">Sidi Bouzid</option>
+                <option value="Sousse">Sousse</option>
+                <option value="Monastir">Monastir</option>
+                <option value="Mahdia">Mahdia</option>
+                <option value="Gabes">Gabes</option>
+                <option value="Medenine">Medenine</option>
+                <option value="Tataouine">Tataouine</option>
+                <option value="Gafsa">Gafsa</option>
+                <option value="Tozeur">Tozeur</option>
+                <option value="Kebili">Kebili</option>
+            </select>
+
+            <div class="alert alert-danger" *ngIf="region?.touched && region?.errors?.['required']">
+                Region is required
+            </div>
+
+
+            <!-- Category -->
+            <label for="category"><b>Category</b></label>
+            <select id="category" name="category" required [(ngModel)]="selectedCategoryId"
+                (change)="onCategoryChange()" #category="ngModel">
+                <option value="">Select a Category</option>
+                <option *ngFor="let cat of categories" [value]="cat.categoryId">{{ cat.categoryName }}</option>
+            </select>
+            <div class="alert alert-danger" *ngIf="category?.touched && category?.errors?.['required']">
+                Category is required
+            </div>
+
+
+            <!-- Supply Types -->
+            <div *ngIf="filteredSupplyTypes.length > 0" style="margin-top: 1rem;">
+                <label><b>Supply Types</b></label>
+                <div *ngFor="let supply of filteredSupplyTypes" class="supply-option">
+                    <input type="checkbox" [value]="supply.typeId" (change)="onSupplyTypeToggle($event)"
+                        id="supply-{{ supply.typeId }}" [checked]="selectedSupplyTypeIds.includes(supply.typeId)" />
+                    <label for="supply-{{ supply.typeId }}">{{ supply.typeName }}</label>
+                </div>
+                <div class="alert alert-danger" *ngIf="selectedSupplyTypeIds.length === 0 && f.submitted">
+                    Please select at least one Supply Type.
+                </div>
+            </div>
+
+            <!-- Transaction Date -->
+            <label for="trandate"><b>Transaction Date</b></label>
+            <input type="date" id="trandate" name="trandate" required ngModel #trandate="ngModel" />
+            <div class="alert alert-danger" *ngIf="trandate?.touched && trandate?.errors?.['required']">
+                Transaction date is required
+            </div>
+
+            <!-- Arrival Date -->
+            <label for="arrivaldate"><b>Arrival Date</b></label>
+            <input type="date" id="arrivaldate" name="arrivaldate" required ngModel #arrivaldate="ngModel" />
+            <div class="alert alert-danger" *ngIf="arrivaldate?.touched && arrivaldate?.errors?.['required']">
+                Arrival date is required
+            </div>
+
+            <!-- Submit Button -->
+            <button type="submit" class="registerbtn">Add Fourniture</button>
+        </div>
+
+        <!-- Return Button -->
+        <br />
+        <div style="display: flex; justify-content: flex-end; padding: 1rem;">
+            <a routerLink="/admin/gestionrequestssuplice" class="button">
+                <span class="circle" aria-hidden="true"><span class="icon arrow"></span></span>
+                <span class="button-text">Return To Requests Offers </span>
+            </a>
+        </div>
+        <br /><br />
+    </form>
+</main>
